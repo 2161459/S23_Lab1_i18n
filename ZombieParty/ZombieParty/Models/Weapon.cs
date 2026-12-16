@@ -7,6 +7,7 @@ namespace ZombieParty.Models
     {
         public int WeaponId { get; set; }
 
+
         [Display(Name = "Name")]
         [StringLength(250, MinimumLength = 2,
             ErrorMessage = "ValidationStringMinMax")]
