@@ -5,8 +5,9 @@ namespace ZombieParty.Models
 {
     public class HuntingLog
     {
-        [Display(Name = "Title")]
+        
         public int Id { get; set; }
+        [Display(Name = "Title")]
         [StringLength(25, MinimumLength = 5, ErrorMessage = "ValidationStringMinMax")]
         public string Title { get; set; }
 
