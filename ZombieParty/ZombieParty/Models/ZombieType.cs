@@ -1,20 +1,31 @@
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
-using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations; //avoir ceci
 
 namespace ZombieParty.Models
 {
     public class ZombieType
     {
         public int Id { get; set; }
-        [DisplayName("Type Name")]
-        [StringLength(25, MinimumLength = 5)]
-        [Required(AllowEmptyStrings = false, ErrorMessage = "{0} has to be filled.")]
+        [Display(Name = "TypeName")]
+
+        [StringLength(25, MinimumLength = 5, ErrorMessage = "ValidationRequired")]
+
+        [Required(AllowEmptyStrings = false, ErrorMessage = "ValidationRequired")]
         public string TypeName { get; set; }
 
-        [Range(2, 5, ErrorMessage = "{0} requires a value between {1} and {2}.")]
+        [Range(2, 5, ErrorMessage = "RangeValidation")]
+
         public int Point { get; set; }
+        [Display(Name = "Zombies")]
+
         [ValidateNever]
         public virtual List<Zombie>? Zombies { get; set; }
     }
 }
+//Avant                                    Après
+//[DisplayName("Type Name")]              [Display(Name = "TypeName")]
+//StringLength sans message personnalisé	ErrorMessage = "ValidationStringMinMax"
+//Message Required écrit en anglais	    ErrorMessage = "ValidationRequired"
+//Message Range écrit en anglais	        ErrorMessage = "RangeValidation"
+//Aucun Display pour Point	            [Display(Name = "Point")]
+//Aucun Display pour Zombies	            [Display(Name = "Zombies")]
