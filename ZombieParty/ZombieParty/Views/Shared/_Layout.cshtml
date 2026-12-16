@@ -56,6 +56,10 @@
                             </ul>
                         </li>
                     </ul>
+                    @* Modifier _Layout.cshtml pour avoir le commutateur de langue *@
+                    <div class="col-md-2 text-right">
+                        @await Html.PartialAsync("_SelectLanguage")
+                    </div>
                 </div>
             </div>
         </nav>
