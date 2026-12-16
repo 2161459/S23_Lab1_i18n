@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Remove="Resources\Models.ZombieType.en.resx" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Localization.AspNetCore.TagHelpers" Version="0.6.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.28" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.28">
@@ -25,6 +29,10 @@
 
   <ItemGroup>
     <Folder Include="wwwroot\fontawesome\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Resources\Models.ZombieType.en.resx" />
   </ItemGroup>
 
 </Project>

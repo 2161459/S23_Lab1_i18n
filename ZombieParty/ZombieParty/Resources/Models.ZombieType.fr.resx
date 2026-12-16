@@ -130,7 +130,7 @@
     <value>Le champ {0} est obligatoire.</value>
   </data>
   <data name="ValidationStringMinMax" xml:space="preserve">
-    <value>{0} must have between {2} and {1} characters.</value>
+    <value>{0} doit contenir entre {2} et {1} caractères.</value>
   </data>
   <data name="Zombies" xml:space="preserve">
     <value>Zombies</value>
