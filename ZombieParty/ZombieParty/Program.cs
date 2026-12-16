@@ -24,6 +24,25 @@ CultureInfo[] supportedCultures = new[]
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+//Injecter la localisation
+builder.Services.AddLocalization(options =>
+    options.ResourcesPath = "Resources");
+
+builder.Services.AddControllersWithViews()
+    .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
+    .AddDataAnnotationsLocalization();
+
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture(
+        culture: "en-US",
+        uiCulture: "en-US");
+
+    options.SupportedCultures = supportedCultures;
+    options.SupportedUICultures = supportedCultures;
+});
+
 builder.Services.AddDbContext<ZombiePartyDbContext>(options =>
 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")).UseLazyLoadingProxies());
 
