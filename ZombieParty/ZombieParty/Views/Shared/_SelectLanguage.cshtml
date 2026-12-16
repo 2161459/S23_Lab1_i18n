@@ -23,7 +23,7 @@
           asp-controller="Home"
           asp-action="SetLanguage"
           @* Permet de revenir sur la même page après avoir changé de langue, en conservant les paramètres de l'URL. *@
-          asp-route-returnUrl="@Context.Request.Path@Context.Request.QueryString"
+          asp-route-returnUrl="@(Context.Request.Path@Context.Request.QueryString)"
           method="post"
           class="form-horizontal"
           role="form">

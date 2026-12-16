@@ -47,6 +47,11 @@ namespace ZombieParty.Controllers
                 Expires = DateTimeOffset.UtcNow.AddYears(1),
             });
 
+            // Vérifier si returnUrl est valide
+            if (string.IsNullOrEmpty(returnUrl) || !Url.IsLocalUrl(returnUrl))
+            {
+                returnUrl = "/";
+            }
             return LocalRedirect(returnUrl);
         }
     }
