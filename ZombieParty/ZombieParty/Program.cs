@@ -49,6 +49,12 @@ options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnectio
 
 var app = builder.Build();
 
+//Activer la localisation
+var locOptions = app.Services
+    .GetService<IOptions<RequestLocalizationOptions>>();
+
+app.UseRequestLocalization(locOptions.Value);
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
